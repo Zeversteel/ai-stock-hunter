@@ -1,25 +1,62 @@
-# 🎈 Blank app template
+# AI Stock Hunter V1
 
-A simple Streamlit app template for you to modify!
+Een eerste, lokaal uitvoerbare aandelen-scanner voor een kleine voorbeeldlijst met Amerikaanse en Europese tickers.
 
-[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://blank-app-template.streamlit.app/)
+## Wat V1 doet
+- Haalt maximaal twee jaar dagelijkse, aangepast koersdata en volume op via `yfinance`.
+- Berekent 3- en 6-maands momentum, SMA50/SMA200-trend, relatief volume en gerealiseerde volatiliteit.
+- Maakt een cross-sectionele score van 0–100 en exporteert CSV.
+- Biedt een eenvoudig Streamlit-dashboard.
 
-### How to run it on your own machine
+**Belangrijk:** V1 is alleen een technische scanner. Het bevat nog geen waardering, omzet-/winstgroei, schuldanalyse, nieuws of AI-gegenereerde bedrijfsanalyse. Scores zijn relatieve rangschikkingen en geen voorspellingen of koopadviezen.
 
-Prerequisite: install `uv` if you don't already have it.
+## Installatie
 
+Vereist Python 3.10 of nieuwer.
+
+```bash
+python -m venv .venv
 ```
-$ curl -LsSf https://astral.sh/uv/install.sh | sh
+
+Windows:
+```bash
+.venv\Scripts\activate
 ```
 
-1. Sync the dependencies
+macOS/Linux:
+```bash
+source .venv/bin/activate
+```
 
-   ```
-   $ uv sync
-   ```
+Installeer afhankelijkheden:
+```bash
+pip install -r requirements.txt
+```
 
-2. Run the app
+## Scanner starten
 
-   ```
-   $ uv run streamlit run streamlit_app.py
-   ```
+```bash
+python scanner.py
+```
+
+Of een beperkte test:
+```bash
+python scanner.py --tickers MSFT NVDA ASML.AS SAP.DE
+```
+
+## Dashboard starten
+
+```bash
+streamlit run app.py
+```
+
+De CSV-bestanden komen in `output/`.
+
+## V1 beperkingen / V2 werk
+1. Vervang de voorbeeldlijst door een gevalideerd universum met historische indexlidmaatschappen.
+2. Voeg point-in-time fundamentals toe (waardering, omzet/winstgroei, ROIC, schuld en kasstroom).
+3. Voeg nieuws- en earningskalender toe met bronverwijzingen en publicatietijden.
+4. Bouw een point-in-time backtest met transactiekosten, spreads, delistings en benchmark.
+5. Voeg paper trading toe voordat echt kapitaal wordt overwogen.
+
+Gebruik databronnen volgens hun voorwaarden; Yahoo Finance/yfinance is hier alleen bedoeld voor een prototype en niet automatisch geschikt voor commercieel hergebruik.
